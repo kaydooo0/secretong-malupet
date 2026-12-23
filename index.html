@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>malopet si kaydo</title>
+  <meta name="description" content="A cozy retro pixel-art Pompompurin drawing place and Polaroid gallery!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="day">
+  <!-- Decorative Floating Pixel Particles -->
+  <div class="bg-floaters" id="bg-floaters" aria-hidden="true"></div>
+
+  <!-- Sticky Retro Pixel Navigation -->
+  <header class="pixel-nav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">
+        <canvas id="brand-sprite" width="32" height="32" class="brand-canvas" aria-hidden="true"></canvas>
+        <div class="brand-text">
+          <span class="brand-title">eli eli eli</span>
+        
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-pill">Home</a>
+        <a href="#studio" class="nav-pill">Drawing Place</a>
+        <a href="#gallery" class="nav-pill">Gallery</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" id="btn-theme" class="pixel-btn pixel-btn--small" title="Switch Time of Day Theme">
+          ☀️ DAY
+        </button>
+        <button type="button" id="btn-bgm" class="pixel-btn pixel-btn--small pixel-btn--pink" title="Toggle 8-bit Cozy Chiptune Music">
+          ♪ BGM: OFF
+        </button>
+        <button type="button" id="btn-sfx" class="pixel-btn pixel-btn--small pixel-btn--mint" title="Toggle 8-bit Sound Effects">
+          🔊 SFX
+        </button>
+        <button type="button" id="btn-sparkles" class="pixel-btn pixel-btn--small pixel-btn--caramel" title="Toggle Pixel Sparkle Cursor Trail">
+          ✨ ON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- HERO SECTION -->
+    <section id="home" class="section-block hero-section">
+      <div class="hero-grid hero-grid--single">
+        <div class="hero-intro pixel-panel">
+          <div class="section-kicker">★ hehehehehe ★</div>
+          <h1 class="hero-title">
+            wilcam sa <span class="highlight-caramel">malupet</span> na wibsayt kasi miss na kita
+          </h1>
+          <p class="hero-lead">
+            i love you miss na kita 
+          </p>
+
+          <div class="hero-banner-frame pixel-card">
+            <img
+              src="assets/hero-photo.jpg"
+              alt="Featured photobooth photo"
+              class="hero-banner-img hero-banner-photo"
+              id="hero-banner-img"
+            />
+            <div class="banner-caption">
+              <span>🍮 ouushii this is us WHAHAHAH</span>
+              <span id="live-cafe-clock">12:00 PM</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#studio" class="pixel-btn pixel-btn--caramel">🖍️ Open Drawing Place</a>
+            <a href="#gallery" class="pixel-btn pixel-btn--pink">📸 Visit Gallery</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAWING PLACE SECTION (Freehand Sketchpad + 16x16 Pixel Studio) -->
+    <section id="studio" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">CREATIVE DESK · DRAW &amp; SAVE</span>
+        <h2 class="section-title">The Drawing Place</h2>
+        <p class="section-subtitle">
+          Sketch freely on the cozy drawing pad or switch to the 16×16 pixel board — every drawing you save goes straight into the Gallery!
+        </p>
+
+        <div class="draw-tabs" role="tablist" aria-label="Drawing Modes">
+          <button type="button" class="pixel-btn draw-tab active" data-draw-mode="drawpad" role="tab" aria-selected="true">
+            🖍️ Freehand Drawing Pad
+          </button>
+          <button type="button" class="pixel-btn pixel-btn--pink draw-tab" data-draw-mode="pixel" role="tab" aria-selected="false">
+            🟩 16×16 Pixel Studio
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode 1: Freehand Drawing Pad -->
+      <div id="mode-drawpad" class="studio-layout pixel-panel">
+        <div class="studio-canvas-wrap drawpad-canvas-wrap">
+          <canvas id="drawpad-canvas" width="540" height="420" aria-label="Freehand Pompompurin drawing canvas"></canvas>
+
+          <div class="caption-save-row">
+            <input
+              type="text"
+              id="drawpad-caption"
+              class="pixel-input"
+              maxlength="40"
+              placeholder="Caption your drawing..."
+              aria-label="Drawing caption"
+            />
+            <button type="button" id="drawpad-save-gallery" class="pixel-btn pixel-btn--pink">
+              📌 Save to Gallery
+            </button>
+            <button type="button" id="drawpad-download" class="pixel-btn pixel-btn--caramel">
+              💾 PNG
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-sidebar">
+          <div class="studio-group">
+            <h3 class="studio-label">🛠️ BRUSHES</h3>
+            <div class="tool-grid">
+              <button type="button" class="pixel-btn pixel-btn--small active" data-drawpad-tool="brush">🖌️ Smooth</button>
+              <button type="button" class="pixel-btn pixel-btn--small" data-drawpad-tool="pixel">🟩 Pixel</button>
+              <button type="button" class="pixel-btn pixel-btn--small" data-drawpad-tool="eraser">🧽 Eraser</button>
+              <button type="button" id="drawpad-undo" class="pixel-btn pixel-btn--small">↩️ Undo</button>
+              <button type="button" id="drawpad-clear" class="pixel-btn pixel-btn--small pixel-btn--pink">🗑️ Clear</button>
+            </div>
+          </div>
+
+          <div class="studio-group">
+            <h3 class="studio-label">📏 BRUSH SIZE: <span id="drawpad-size-val">8px</span></h3>
+            <div class="brush-size-row">
+              <input type="range" id="drawpad-size" min="2" max="28" value="8" class="pixel-range" aria-label="Brush size" />
+            </div>
+          </div>
+
+          <div class="studio-group">
+            <h3 class="studio-label">🎨 COLORS</h3>
+            <div class="palette-grid" id="drawpad-palette">
+              <!-- Populated by js/drawpad.js -->
+            </div>
+            <label class="custom-color-row">
+              <span>Custom Color:</span>
+              <input type="color" id="drawpad-custom-color" value="#4B2117" aria-label="Custom brush color" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode 2: 16x16 Pixel Art Studio -->
+      <div id="mode-pixel" class="studio-layout pixel-panel" hidden>
+        <div class="studio-canvas-wrap">
+          <canvas id="studio-canvas" width="384" height="384" aria-label="16 by 16 pixel art drawing board"></canvas>
+          <div class="caption-save-row">
+            <input
+              type="text"
+              id="studio-caption"
+              class="pixel-input"
+              maxlength="40"
+              placeholder="Caption your pixel art..."
+              aria-label="Pixel art caption"
+            />
+            <button type="button" id="studio-save-gallery" class="pixel-btn pixel-btn--pink">📌 Save to Gallery</button>
+            <button type="button" id="studio-download" class="pixel-btn pixel-btn--caramel">💾 PNG</button>
+          </div>
+        </div>
+
+        <div class="studio-sidebar">
+          <div class="studio-group">
+            <h3 class="studio-label">🛠️ TOOLS</h3>
+            <div class="tool-grid">
+              <button type="button" class="pixel-btn pixel-btn--small active" data-studio-tool="draw">✏️ Draw</button>
+              <button type="button" class="pixel-btn pixel-btn--small" data-studio-tool="fill">🪣 Fill</button>
+              <button type="button" class="pixel-btn pixel-btn--small" data-studio-tool="erase">🧽 Erase</button>
+              <button type="button" class="pixel-btn pixel-btn--small" data-studio-tool="eyedropper">💉 Pick</button>
+              <button type="button" id="studio-undo" class="pixel-btn pixel-btn--small">↩️ Undo</button>
+              <button type="button" id="studio-grid-toggle" class="pixel-btn pixel-btn--small"># Grid</button>
+              <button type="button" id="studio-clear" class="pixel-btn pixel-btn--small pixel-btn--pink">🗑️ Clear</button>
+            </div>
+          </div>
+
+          <div class="studio-group">
+            <h3 class="studio-label">🎨 PURIN PALETTE</h3>
+            <div class="palette-grid" id="studio-palette">
+              <!-- Populated by js/studio.js -->
+            </div>
+          </div>
+
+          <div class="studio-group">
+            <h3 class="studio-label">✨ PIXEL TEMPLATES</h3>
+            <div class="template-grid">
+              <button type="button" class="pixel-btn pixel-btn--small" data-studio-template="purin">🐶 Purin</button>
+              <button type="button" class="pixel-btn pixel-btn--small" data-studio-template="pudding">🍮 Pudding</button>
+              <button type="button" class="pixel-btn pixel-btn--small" data-studio-template="heart">💖 Heart</button>
+              <button type="button" class="pixel-btn pixel-btn--small" data-studio-template="muffin">🐹 Muffin</button>
+              <button type="button" class="pixel-btn pixel-btn--small" data-studio-template="blank">📄 Blank</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY & GUESTBOOK SECTION -->
+    <section id="gallery" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">POLAROID SCRAPBOOK</span>
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-subtitle">
+          All drawings &amp; memories live right here — save from the Drawing Place above to pin new artwork!
+        </p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Populated by js/app.js: blue-haired eli (march 17, 2026) + all saved drawings -->
+      </div>
+
+      <!-- Guestbook Corkboard -->
+      <div class="guestbook-grid">
+        <form id="guestbook-form" class="guestbook-form pixel-panel">
+          <h3 class="studio-label">💌 LEAVE A BASKET NOTE</h3>
+          <label class="pixel-label" for="guest-name">Your Name</label>
+          <input type="text" id="guest-name" class="pixel-input" maxlength="24" placeholder="e.g. PuddingLover" required />
+
+          <label class="pixel-label">Pick a Pixel Sticker</label>
+          <div class="sticker-picker" id="sticker-picker">
+            <button type="button" class="sticker-opt active" data-sticker="🍮">🍮</button>
+            <button type="button" class="sticker-opt" data-sticker="💛">💛</button>
+            <button type="button" class="sticker-opt" data-sticker="🍒">🍒</button>
+            <button type="button" class="sticker-opt" data-sticker="🐾">🐾</button>
+            <button type="button" class="sticker-opt" data-sticker="🎀">🎀</button>
+            <button type="button" class="sticker-opt" data-sticker="✨">✨</button>
+          </div>
+
+          <label class="pixel-label" for="guest-message">Sweet Message</label>
+          <textarea id="guest-message" class="pixel-input pixel-textarea" rows="3" maxlength="160" placeholder="Write something cozy..." required></textarea>
+
+          <button type="submit" class="pixel-btn pixel-btn--caramel">📌 Pin Note to Corkboard</button>
+        </form>
+
+        <div class="corkboard pixel-panel">
+          <h3 class="studio-label">📌 BASKET CORKBOARD NOTES</h3>
+          <div class="notes-list" id="guestbook-notes">
+            <!-- Blank until someone posts a letter -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pixel-footer">
+    <div class="footer-inner">
+      <p class="footer-main">🍮 Crafted with Butter, Caramel &amp; 8-Bit Love · Pompompurin Pixel Art Corner</p>
+      <p class="footer-sub">Draw, save, and collect cozy memories ✨</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Viewing Gallery Photos & Drawings Full-Size -->
+  <div class="pixel-modal" id="pixel-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box pixel-panel">
+      <button type="button" class="modal-close pixel-btn pixel-btn--small pixel-btn--pink" id="modal-close" aria-label="Close popup">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/drawpad.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
